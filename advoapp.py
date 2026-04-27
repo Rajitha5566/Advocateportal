@@ -852,10 +852,16 @@ elif selected == T["about"]:
     col1, col2 = st.columns([1, 1.5])
 
     with col1:
-        try:
-            st.image("advocate.jpg", caption=ADVOCATE_NAME, use_container_width=True)
-        except Exception:
-            st.info("Add advocate.jpg in your main project folder to show the advocate photo.")
+        import os
+
+        image_path = os.path.join(os.getcwd(), "advocate.jpg")
+
+        if os.path.exists(image_path):
+            st.image(image_path, caption=ADVOCATE_NAME, use_container_width=True)
+        else:
+            st.error("Image not found. Check file location.")
+            st.write("Current folder:", os.getcwd())
+            st.write("Files:", os.listdir())
 
     with col2:
         st.markdown(f"""
@@ -872,8 +878,6 @@ elif selected == T["about"]:
         <p>{T["about_text"]}</p>
         </div>
         """, unsafe_allow_html=True)
-
-
 # ---------------- PRACTICE AREAS PAGE ----------------
 elif selected == T["practice_areas"]:
     st.markdown(f'<div class="section-title">{T["practice_title"]}</div>', unsafe_allow_html=True)
